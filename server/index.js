@@ -249,8 +249,12 @@ app.get('/api/db-write-records', (req, res) => {
   return res.json({ records: state.db_write_records });
 });
 
-const PORT = 5000;
-server.listen(PORT, () => {
-  console.log(`🚀 Hasura / GraphQL Engine Server running on http://localhost:${PORT}`);
-  console.log(`📡 GraphQL Subscriptions active on ws://localhost:${PORT}/graphql-subscriptions`);
-});
+export { app };
+
+const PORT = process.env.PORT || 5000;
+if (process.env.NODE_ENV !== 'production' || !process.env.VERCEL) {
+  server.listen(PORT, () => {
+    console.log(`🚀 Hasura / GraphQL Engine Server running on http://localhost:${PORT}`);
+    console.log(`📡 GraphQL Subscriptions active on ws://localhost:${PORT}/graphql-subscriptions`);
+  });
+}
